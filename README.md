@@ -30,11 +30,12 @@ npm start
    |---|---|
    | Runtime | Node |
    | Build Command | `npm install` |
+   https://strangers-by-souvik.onrender.com/
    | Start Command | `npm start` |
    | Instance Type | Free (or Starter for always-on) |
    | Health Check Path | `/healthz` |
    | Environment | `NODE_VERSION` = `20` |
-4. Click **Create Web Service**. After the build you get `https://<name>.onrender.com`; open it and chat.
+5. Click **Create Web Service**. After the build you get `https://<name>.onrender.com`; open it and chat.
    (Or use **New +, Blueprint** and Render reads `render.yaml` automatically.)
 
 ### Important notes
