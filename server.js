@@ -18,7 +18,7 @@ const io = new Server(server, {
   maxHttpBufferSize: 1e4, // 10 KB per event: blocks huge payloads
 });
 
-app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.static(path.join(__dirname, 'path.join(--dirname)')));
 app.get('/healthz', (_req, res) => res.type('text').send('ok'));
 
 /* ------------------------------------------------------------------ */
