@@ -162,6 +162,8 @@ body::before{top:var(--vvt)}
   header{padding:0 2px 8px}
 }
 @media(max-width:300px){.av{display:none}#who{font-size:13.5px}}
+#msgs{touch-action:pan-y;-webkit-overflow-scrolling:touch}
+.top,.row,header{-webkit-user-select:none;user-select:none}.row input{-webkit-user-select:text;user-select:text}
 .stats{display:flex;gap:14px;font-size:12px;color:var(--mut);padding:0 4px}
 </style>
 </head>
@@ -296,6 +298,11 @@ $('send').onclick=send;
 $('inp').addEventListener('keydown',e=>{if(e.key==='Enter')send()});
 $('inp').addEventListener('input',()=>{if(live&&socket&&cid&&Date.now()-lastType>1500){lastType=Date.now();socket.emit('typing')}});
 if(window.visualViewport){const vv=visualViewport,st=document.documentElement.style,f=()=>{st.setProperty('--vvh',vv.height+'px');st.setProperty('--vvt',vv.offsetTop+'px');scrollTo(0,0);$('msgs').scrollTop=1e9};vv.addEventListener('resize',f);vv.addEventListener('scroll',f);f()}
+/* lock: no focus-scroll, no rubber-band outside the message list */
+const unshift=()=>{scrollTo(0,0);document.body.scrollTop=0;document.documentElement.scrollTop=0};
+$('inp').addEventListener('focus',()=>{[0,60,160,320,600].forEach(t=>setTimeout(unshift,t))});
+document.addEventListener('scroll',unshift,{passive:true});
+document.addEventListener('touchmove',e=>{if(!e.target.closest('#msgs')&&!e.target.closest('.sheet'))e.preventDefault()},{passive:false});
 cards();init();
 </script>
 </body>
