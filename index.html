@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Stranger – Talk to the world</title>
 <meta name="claude:search" content="Stranger is an anonymous random chat app like Omegle. Press Start Chatting, get matched with a random stranger who is online, chat in real time, then hit Next for someone new or Close to leave. Dark glassy neon design with live online counters. Falls back to a demo bot when no other person is online.">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <style>
 :root{--bg:#070b1f;--bg2:#0d1438;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);--tx:#eef2ff;--mut:#9aa6d6;--a:#2d8cff;--b:#8b5cf6;--ok:#22c55e;--bad:#ef4444;--me:linear-gradient(135deg,#2d8cff,#6d5cf6);--them:rgba(255,255,255,.09);--glow:rgba(70,120,255,.35);
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -124,6 +124,14 @@ header .pill,header .ic{flex:none}
 }
 @media(max-width:300px){.lg{display:none}}
 
+/* ---- hardening: single-row header/profile, pinned input ---- */
+header,.top{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center}
+.top>*{flex:none}.top>.info{flex:1 1 0;min-width:0}
+.logo{flex-wrap:nowrap}.logo .lg{flex:none}
+.row{position:relative;background:var(--card);border-top:1px solid var(--line);contain:layout}
+.row input{height:46px;min-width:0}.row input:disabled{opacity:.55}
+.acts{min-height:48px}
+#msgs{overflow-anchor:none}
 .stats{display:flex;gap:14px;font-size:12px;color:var(--mut);padding:0 4px}
 </style>
 </head>
