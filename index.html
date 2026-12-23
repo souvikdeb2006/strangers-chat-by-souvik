@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <title>Stranger – Talk to the world</title>
-  <link rel="stylesheet" href="style.css">
 <meta name="claude:search" content="Stranger is an anonymous random chat app like Omegle. Press Start Chatting, get matched with a random stranger who is online, chat in real time, then hit Next for someone new or Close to leave. Dark glassy neon design with live online counters. Falls back to a demo bot when no other person is online.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
@@ -74,7 +73,7 @@ h1 em{font-style:normal;background:linear-gradient(90deg,#38bdf8,#a78bfa,#f472b6
 #typing s{width:6px;height:6px;border-radius:50%;background:var(--mut);animation:bn 1s infinite;text-decoration:none}
 #typing s:nth-child(2){animation-delay:.15s}#typing s:nth-child(3){animation-delay:.3s}
 @keyframes bn{50%{transform:translateY(-4px)}}
-form-row,.row{display:flex;gap:8px;padding:10px 12px 12px}
+.row{display:flex;gap:8px;padding:10px 12px 8px;align-items:center}
 .row input{flex:1;min-width:0;padding:13px 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--tx);font:inherit;outline:0}
 .row input:focus{border-color:var(--a);box-shadow:0 0 0 3px var(--glow)}
 .snd{width:46px;height:46px;border-radius:50%;color:#fff;background:linear-gradient(135deg,var(--a),var(--b));font-size:18px}
@@ -86,6 +85,45 @@ form-row,.row{display:flex;gap:8px;padding:10px 12px 12px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chip{padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:14px}.chip.on{background:linear-gradient(135deg,var(--a),var(--b));color:#fff;border-color:transparent}
 .sheet input{padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--tx);font:inherit;outline:0}
 .sheet ul{padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--mut)}
+.top{flex:none}.top .info{flex:1;min-width:0}
+#who{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#chat{min-height:0;min-width:0}#msgs{min-height:0;overscroll-behavior:contain;scrollbar-gutter:stable}
+.row,.acts{flex:none}.row input{font-size:16px}.snd{flex:none}
+.acts{display:flex;justify-content:flex-end;align-items:center;gap:8px;padding:2px 12px 12px}
+.acts .mini{flex:0 0 auto;white-space:nowrap}
+@media(max-width:380px){#app{padding:8px}.mini{padding:9px 10px;font-size:13px}.m{max-width:88%}}
+@media(max-height:520px){.top{padding:8px 12px}.av{width:34px;height:34px;font-size:16px}#msgs{padding:10px}}
+html,body{overscroll-behavior:none}
+/* ---- responsive: no overlap, input pinned to bottom, no push-off ---- */
+html{height:100%;overflow:hidden}body{height:100%}
+:root{--vvh:100dvh}
+@supports(height:100dvh){body{height:calc(var(--vvh) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}}
+#app{height:100%;min-height:0;overflow:hidden}
+header{flex:none;min-width:0;flex-wrap:nowrap}
+header .logo{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden}
+header .sp{flex:1 1 0;min-width:0}
+header .pill,header .ic{flex:none}
+.view{min-height:0}
+#chat{flex:1 1 0;min-height:0;display:none;flex-direction:column}#chat.on{display:flex}
+#msgs{flex:1 1 0;min-height:0;overflow-y:auto}
+.top,#typing,.row,.acts{flex:none}
+.top{gap:10px;min-width:0}.top .info{overflow:hidden}
+@media(max-width:480px){
+  #app{padding:10px}
+  header{gap:8px;padding:2px 2px 10px}
+  .logo{font-size:15px;letter-spacing:.08em;gap:8px}.lg{width:28px;height:28px}.lg i{width:18px;height:15px}
+  .pill{font-size:12px;padding:5px 9px;gap:5px}.ic{width:34px;height:34px}
+  .top{padding:10px 12px}.av{width:38px;height:38px;font-size:18px}
+  #who{font-size:15px}
+  .acts{gap:6px;padding:2px 10px 10px}.row{padding:8px 10px 6px}
+}
+@media(max-width:360px){
+  .logo{letter-spacing:.04em;font-size:14px}
+  .pill .ptxt{display:none}
+  .mini{padding:8px 9px;font-size:12.5px}
+}
+@media(max-width:300px){.lg{display:none}}
+
 .stats{display:flex;gap:14px;font-size:12px;color:var(--mut);padding:0 4px}
 </style>
 </head>
@@ -94,7 +132,7 @@ form-row,.row{display:flex;gap:8px;padding:10px 12px 12px}
 <header>
   <div class="logo"><div class="lg"><i></i><i></i></div>STRANGER</div>
   <div class="sp"></div>
-  <div class="pill"><span class="dot"></span><span id="online">1</span>&nbsp;online</div>
+  <div class="pill"><span class="dot"></span><span id="online">1</span><span class="ptxt">&nbsp;online</span></div>
   <button class="ic" id="theme" aria-label="Toggle theme">🌙</button>
 </header>
 
@@ -119,14 +157,12 @@ form-row,.row{display:flex;gap:8px;padding:10px 12px 12px}
 <section class="view" id="chat">
   <div class="top">
     <div class="av" id="av">🙂</div>
-    <div style="flex:1;min-width:0"><b id="who">Anonymous</b><small><span class="dot"></span>Connected</small></div>
-    <button class="mini rp" id="rep">⚑ Report</button>
-    <button class="mini nx" id="next">Next →</button>
-    <button class="mini cl" id="close">■ Close</button>
+    <div class="info"><b id="who">Anonymous</b><small><span class="dot"></span>Connected</small></div>
   </div>
   <div id="msgs"></div>
   <div id="typing" style="visibility:hidden"><s></s><s></s><s></s>&nbsp;Typing…</div>
   <div class="row"><input id="inp" maxlength="500" placeholder="Type a message…" autocomplete="off"><button class="snd" id="send" aria-label="Send">➤</button></div>
+  <div class="acts"><button class="mini rp" id="rep">⚑ Report</button><button class="mini nx" id="next">Next →</button><button class="mini cl" id="close">■ Close</button></div>
 </section>
 </div>
 
@@ -221,6 +257,7 @@ function send(){
 $('send').onclick=send;
 $('inp').addEventListener('keydown',e=>{if(e.key==='Enter')send()});
 $('inp').addEventListener('input',()=>{if(live&&socket&&cid&&Date.now()-lastType>1500){lastType=Date.now();socket.emit('typing')}});
+if(window.visualViewport){const vv=visualViewport,f=()=>{document.documentElement.style.setProperty('--vvh',vv.height+'px');scrollTo(0,0);$('msgs').scrollTop=1e9};vv.addEventListener('resize',f);vv.addEventListener('scroll',()=>scrollTo(0,0));f()}
 cards();init();
 </script>
 </body>
