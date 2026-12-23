@@ -206,7 +206,7 @@ body::before{top:var(--vvt)}
   </div>
   <div id="msgs"></div>
   <div id="typing" style="visibility:hidden"><s></s><s></s><s></s>&nbsp;Typing…</div>
-  <div class="row"><input id="inp" maxlength="500" placeholder="Type a message…" autocomplete="off"><button class="snd" id="send" aria-label="Send">➤</button></div>
+  <div class="row"><input id="inp" type="text" name="chat-message-field" maxlength="500" placeholder="Type a message…" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="send" aria-autocomplete="none" data-lpignore="true" data-1p-ignore="true" data-form-type="other"><button class="snd" id="send" aria-label="Send">➤</button></div>
 </section>
 </div>
 
@@ -234,7 +234,7 @@ function modal(k){
   const mb=$('mb');mb.innerHTML='';
   if(k==='tags'){$('mt').textContent='⚡ Instant matching';mb.append(para('Choose your interests. We try to match you with someone who shares them first.'),chips(TAGS,t=>S.tags.includes(t),t=>{S.tags=S.tags.includes(t)?S.tags.filter(x=>x!==t):[...S.tags,t].slice(0,5)}),para('Max 5 interests.'))}
   if(k==='lang'){$('mt').textContent='🌍 Global people';mb.append(para('Pick the language you want to chat in. Any means everyone.'),chips(LANGS,t=>S.lang===t,t=>{S.lang=t}))}
-  if(k==='anon'){$('mt').textContent='🕶️ Fully anonymous';const i=document.createElement('input');i.placeholder='Nickname (optional)';i.maxLength=16;i.value=S.nick;i.oninput=()=>{S.nick=i.value.trim()};mb.append(para('No sign-up, no real name. Choose a nickname and avatar, or stay as a random Anonymous#.'),i,chips(['🎲 Random',...EMOJI],t=>(t==='🎲 Random'?!S.av:S.av===t),t=>{S.av=t==='🎲 Random'?'':t}))}
+  if(k==='anon'){$('mt').textContent='🕶️ Fully anonymous';const i=document.createElement('input');i.placeholder='Nickname (optional)';i.maxLength=16;i.type='text';i.name='nick-'+Math.random().toString(36).slice(2);i.autocomplete='off';i.spellcheck=false;i.setAttribute('autocorrect','off');i.setAttribute('data-lpignore','true');i.setAttribute('data-1p-ignore','true');i.setAttribute('data-form-type','other');i.value=S.nick;i.oninput=()=>{S.nick=i.value.trim()};mb.append(para('No sign-up, no real name. Choose a nickname and avatar, or stay as a random Anonymous#.'),i,chips(['🎲 Random',...EMOJI],t=>(t==='🎲 Random'?!S.av:S.av===t),t=>{S.av=t==='🎲 Random'?'':t}))}
   if(k==='safe'){$('mt').textContent='🛡️ Report & skip';const u=document.createElement('ul');['Never share your real name, phone, address or passwords.','Not comfortable? Tap Next to skip instantly.','Rude, spam or unsafe? Tap Report. The chat ends right away.','Be kind. Everyone here is a real person.','Only use Stranger if you are 18 or older.'].forEach(x=>{const l=document.createElement('li');l.textContent=x;u.append(l)});mb.append(u)}
   $('mo').classList.add('on')
 }
@@ -308,7 +308,9 @@ $('inp').addEventListener('focus',()=>{[0,60,160,320,600].forEach(t=>setTimeout(
 document.addEventListener('scroll',unshift,{passive:true});
 document.addEventListener('touchmove',e=>{if(!e.target.closest('#msgs')&&!e.target.closest('.sheet'))e.preventDefault()},{passive:false});
 /* keep the keyboard open when tapping Send (no close/open jump) */
-['pointerdown','mousedown','touchstart'].forEach(ev=>$('send').addEventListener(ev,e=>e.preventDefault(),{passive:false}));
+/* NOTE: never preventDefault on touchstart: it cancels the click on phones */
+['pointerdown','mousedown'].forEach(ev=>$('send').addEventListener(ev,e=>e.preventDefault()));
+$('send').style.touchAction='manipulation';
 $('inp').setAttribute('enterkeyhint','send');$('inp').setAttribute('autocapitalize','sentences');
 cards();init();
 </script>
